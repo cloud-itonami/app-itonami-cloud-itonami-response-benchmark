@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-response-benchmark
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.responsebenchmark.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-response-benchmark")
+  (:iri-base "https://itonami.cloud/ns/response-benchmark#")
+
+  (class :response-benchmark/BenchmarkMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:response-benchmark/DomainGovernedArtifact])
+    (:primary-key :response-benchmark/measurementId)
+    (:required [:response-benchmark/measurementId :response-benchmark/observedLatencyHours :response-benchmark/transferWindowHours :response-benchmark/effectiveStrength :response-benchmark/isWithinWindow :response-benchmark/capturedAt :response-benchmark/refusalId :response-benchmark/controlId])
+    (:invariant "A BenchmarkMeasurement must not be directly published; only CountrySectorCell aggregates may be exposed.")
+    (:meaning "Governance invariant ensuring no individual measurement is published outside aggregate form."))
+
+  (class :response-benchmark/CountrySectorCell
+    (:extends [:kotoba/Resource])
+    (:implements [:response-benchmark/DomainGovernedArtifact])
+    (:primary-key :response-benchmark/cellId)
+    (:required [:response-benchmark/cellId :response-benchmark/countryCode :response-benchmark/sectorCode :response-benchmark/p99ResponseHours :response-benchmark/sampleSize :response-benchmark/isPublished :response-benchmark/measurementId :response-benchmark/thresholdId :response-benchmark/seedId])
+    (:invariant "A StatisticalSufficiencyThreshold claim is only valid when isSatisfied is true for the relevant CountrySectorCell.")
+    (:meaning "Statistical gate requiring minimum sample size before a claim can be made."))
+
+  (class :response-benchmark/RefusalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:response-benchmark/DomainGovernedArtifact])
+    (:primary-key :response-benchmark/refusalId)
+    (:required [:response-benchmark/refusalId :response-benchmark/refusalReason :response-benchmark/refusedMeasurementId :response-benchmark/isAggregateOnly :response-benchmark/recordedAt])
+    (:invariant "observedLatencyHours must be less than or equal to transferWindowHours for isWithinWindow to be true.")
+    (:meaning "Temporal bound ensuring measurements are contextualized within their transfer window."))
+
+  (class :response-benchmark/StatisticalSufficiencyThreshold
+    (:extends [:kotoba/Resource])
+    (:implements [:response-benchmark/DomainGovernedArtifact])
+    (:primary-key :response-benchmark/thresholdId)
+    (:required [:response-benchmark/thresholdId :response-benchmark/requiredCompanyYears :response-benchmark/claimRatePercent :response-benchmark/confidenceLevel :response-benchmark/isSatisfied])
+    (:invariant "Once isLoaded is true, seedVersion and entryCount must not change.")
+    (:meaning "Ensures benchmark seed data is versioned and not mutated after loading."))
+
+  (class :response-benchmark/ScreeningControl
+    (:extends [:kotoba/Resource])
+    (:implements [:response-benchmark/DomainGovernedArtifact])
+    (:primary-key :response-benchmark/controlId)
+    (:required [:response-benchmark/controlId :response-benchmark/controlName :response-benchmark/averageLatencyHours :response-benchmark/maxLatencyHours :response-benchmark/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A bank's screening control that fires during a transfer window, measured for response latency and effectiveness."))
+
+  (class :response-benchmark/BenchmarkSeed
+    (:extends [:kotoba/Resource])
+    (:implements [:response-benchmark/DomainGovernedArtifact])
+    (:primary-key :response-benchmark/seedId)
+    (:required [:response-benchmark/seedId :response-benchmark/seedVersion :response-benchmark/entryCount :response-benchmark/isLoaded :response-benchmark/loadedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Initial seed data loaded from resources/response-benchmark-seed.edn to bootstrap the benchmark library."))
+
+  (relation :response-benchmark/measurementBelongsToCell
+    (:from :response-benchmark/BenchmarkMeasurement)
+    (:to :response-benchmark/CountrySectorCell)
+    (:foreign-key :response-benchmark/measurementId))
+
+  (relation :response-benchmark/refusalRefersToMeasurement
+    (:from :response-benchmark/RefusalRecord)
+    (:to :response-benchmark/BenchmarkMeasurement)
+    (:foreign-key :response-benchmark/refusalId))
+
+  (relation :response-benchmark/thresholdAppliesToCell
+    (:from :response-benchmark/StatisticalSufficiencyThreshold)
+    (:to :response-benchmark/CountrySectorCell)
+    (:foreign-key :response-benchmark/thresholdId))
+
+  (relation :response-benchmark/controlProducedMeasurement
+    (:from :response-benchmark/ScreeningControl)
+    (:to :response-benchmark/BenchmarkMeasurement)
+    (:foreign-key :response-benchmark/controlId))
+
+  (relation :response-benchmark/seedPopulatesCell
+    (:from :response-benchmark/BenchmarkSeed)
+    (:to :response-benchmark/CountrySectorCell)
+    (:foreign-key :response-benchmark/seedId))
+
+  (action :response-benchmark/publish-aggregate-response-time
+    (:target :response-benchmark/CountrySectorCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a country-sector cell as published, making its aggregate p99 response time available for comparison."))
+
+  (action :response-benchmark/record-refusal
+    (:target :response-benchmark/RefusalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Documents a refusal to publish or disaggregate a measurement, preserving the aggregate-only posture."))
+
+  (action :response-benchmark/evaluate-sufficiency-threshold
+    (:target :response-benchmark/StatisticalSufficiencyThreshold)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recomputes whether current data satisfies the statistical sufficiency threshold for a given claim rate."))
+
+  (action :response-benchmark/register-screening-control
+    (:target :response-benchmark/ScreeningControl)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new screening control for tracking response latency and effectiveness."))
+
+  (action :response-benchmark/load-benchmark-seed
+    (:target :response-benchmark/BenchmarkSeed)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Loads seed data from resources/response-benchmark-seed.edn into the ontology."))
+
+)
