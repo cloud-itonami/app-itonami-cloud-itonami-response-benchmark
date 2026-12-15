@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-response-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiResponseBenchm",
+  "ontologySha256": "5455515a6ffc0e6df4ebd0b53a795eb327cdc5df7dae34f776b4c14510043ed6",
+  "ontologyMetadataSha256": "d8ee81e1106a7fccb7ec108a393f3c48d47ce54ae57da5d4a1e05f8631a07673",
+  "sdkTreeSha256": "8840749a4ce50d6a8a38f5e21a875f2c42d791b9afc64070d3ccca52e224b21a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "af03384e2096e9eea6aa549b134aaecc8cd80a3c1b4eec7112bd61f1bf1935ca"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "954d8ed5cfc0d061e4a34f1c360062e2f38e5cc2676d1c184d9d2b2c9b2c1d9f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e4a3825061cdb518c3ccaf6bdcab91e533fb13482af326d988092e72ea64dc33"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateSufficiencyThreshold.ts",
+      "sha256": "d1ed4e09616adff6fc872abfc9ecec6425cfa8414a4665a3b9b7f9064470632d"
+    },
+    {
+      "path": "sdk/ontology/actions/loadBenchmarkSeed.ts",
+      "sha256": "e858ef70628d057f639577c612d5a25675f40458e6cc6e0ec34562e9977f3d8f"
+    },
+    {
+      "path": "sdk/ontology/actions/publishAggregateResponseTime.ts",
+      "sha256": "5815a1102819d2dea71f79069132a02c6f34351b656c91fe30f25b65b9988980"
+    },
+    {
+      "path": "sdk/ontology/actions/recordRefusal.ts",
+      "sha256": "4f6214118705e37dfae075ede9af33e2f559c3227456f72a230c192d704fe858"
+    },
+    {
+      "path": "sdk/ontology/actions/registerScreeningControl.ts",
+      "sha256": "e35a9ae6da2ed58f78bef82b0f20b5f207cdb5e632a7f07d337ea7dbe00744d8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3262d4b318c0da74e138b91243d190bf49ba10402e9bc3ddfb90922ae2db5101"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c97b5fda3ca94fdddc7f485a25183d79f0895aada8a9c3052285ba3df60b2bd2"
+    },
+    {
+      "path": "sdk/ontology/objects/BenchmarkMeasurement.ts",
+      "sha256": "f7ba51db2106ddcd313b577323fe0e364e59cb968af8e2b73084ed1b929b92d8"
+    },
+    {
+      "path": "sdk/ontology/objects/BenchmarkSeed.ts",
+      "sha256": "ba143793d09315703366544a89d5aaab03817f198fdcd8914b45d8b8105756cf"
+    },
+    {
+      "path": "sdk/ontology/objects/CountrySectorCell.ts",
+      "sha256": "eb5e3559eaa4f0895bee46a388f1d50bc0e337b8fb25c8e5e3a58da9ace52d1d"
+    },
+    {
+      "path": "sdk/ontology/objects/RefusalRecord.ts",
+      "sha256": "d0d42afd52f073b744d55db98b577a48f233a953e32cb1896532ec438927563d"
+    },
+    {
+      "path": "sdk/ontology/objects/ScreeningControl.ts",
+      "sha256": "550c81bf6494fe0e321399b62a7d94c2cd6387b45f61ef2a807b70ba55709263"
+    },
+    {
+      "path": "sdk/ontology/objects/StatisticalSufficiencyThreshold.ts",
+      "sha256": "fe488abb2b4b6448015c493e5ca11275a3cf4ea734de4f4dc47417a67c970808"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
