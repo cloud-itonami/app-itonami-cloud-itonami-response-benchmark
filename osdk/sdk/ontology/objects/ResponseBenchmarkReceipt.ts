@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CountrySectorCell } from './CountrySectorCell.js';
-import type { RefusalRecord } from './RefusalRecord.js';
-import type { ScreeningControl } from './ScreeningControl.js';
+import type { ResponseBenchmarkSchemeEntry } from './ResponseBenchmarkSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,54 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BenchmarkMeasurement {
+export namespace ResponseBenchmarkReceipt {
   export type PropertyKeys =
-    | 'capturedAt'
-    | 'controlId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveStrength'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinWindow'
-    | 'measurementId'
-    | 'observedLatencyHours'
-    | 'refusalId'
-    | 'transferWindowHours'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly control: $SingleLinkAccessor<ScreeningControl>;
-    readonly measurement: $SingleLinkAccessor<RefusalRecord>;
-    readonly measurements: CountrySectorCell.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<ResponseBenchmarkSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ControlId'
-     */
-    readonly controlId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveStrength'
-     */
-    readonly effectiveStrength: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,33 +70,39 @@ export namespace BenchmarkMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinWindow'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWithinWindow: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementId'
+     *   display name: 'ReceiptId'
      */
-    readonly measurementId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ObservedLatencyHours'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly observedLatencyHours: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RefusalId'
+     *   display name: 'RootCid'
      */
-    readonly refusalId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferWindowHours'
+     *   display name: 'SchemeEntryId'
      */
-    readonly transferWindowHours: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,38 +115,44 @@ export namespace BenchmarkMeasurement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BenchmarkMeasurement, BenchmarkMeasurement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ResponseBenchmarkReceipt, ResponseBenchmarkReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BenchmarkMeasurement.Props = keyof BenchmarkMeasurement.Props,
-  > = $Osdk.Instance<BenchmarkMeasurement, OPTIONS, K>;
+    K extends keyof ResponseBenchmarkReceipt.Props = keyof ResponseBenchmarkReceipt.Props,
+  > = $Osdk.Instance<ResponseBenchmarkReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BenchmarkMeasurement.Props = keyof BenchmarkMeasurement.Props,
+    K extends keyof ResponseBenchmarkReceipt.Props = keyof ResponseBenchmarkReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BenchmarkMeasurement extends $ObjectTypeDefinition {
+export interface ResponseBenchmarkReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BenchmarkMeasurement';
-  primaryKeyApiName: 'measurementId';
+  apiName: 'ResponseBenchmarkReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BenchmarkMeasurement.ObjectSet;
-    props: BenchmarkMeasurement.Props;
-    linksType: BenchmarkMeasurement.Links;
-    strictProps: BenchmarkMeasurement.StrictProps;
-    requiredProps: 'measurementId';
-    apiName: 'BenchmarkMeasurement';
-    description: 'A single observed response-time measurement for a screening control firing within a transfer window.';
-    displayName: 'Benchmark Measurement';
+    objectSet: ResponseBenchmarkReceipt.ObjectSet;
+    props: ResponseBenchmarkReceipt.Props;
+    linksType: ResponseBenchmarkReceipt.Links;
+    strictProps: ResponseBenchmarkReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'ResponseBenchmarkReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for RESPONSE-BENCHMARK.';
+    displayName: 'RESPONSE-BENCHMARK Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,44 +160,30 @@ export interface BenchmarkMeasurement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      control: $ObjectMetadata.Link<ScreeningControl, false>;
-      measurement: $ObjectMetadata.Link<RefusalRecord, false>;
-      measurements: $ObjectMetadata.Link<CountrySectorCell, true>;
+      schemeEntry: $ObjectMetadata.Link<ResponseBenchmarkSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'measurementId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ControlId'
-       */
-      controlId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveStrength'
-       */
-      effectiveStrength: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,33 +205,39 @@ export interface BenchmarkMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinWindow'
+       *   display name: 'OntologyVerificationState'
        */
-      isWithinWindow: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementId'
+       *   display name: 'ReceiptId'
        */
-      measurementId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedLatencyHours'
+       *   display name: 'RepositoryAnchorId'
        */
-      observedLatencyHours: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RefusalId'
+       *   display name: 'RootCid'
        */
-      refusalId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferWindowHours'
+       *   display name: 'SchemeEntryId'
        */
-      transferWindowHours: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,22 +250,28 @@ export interface BenchmarkMeasurement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BenchmarkMeasurement';
+    rid: 'ri.ResponseBenchmarkReceipt';
     status: 'ACTIVE';
-    titleProperty: 'measurementId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BenchmarkMeasurement = {
+export const ResponseBenchmarkReceipt = {
   type: 'object',
-  apiName: 'BenchmarkMeasurement',
+  apiName: 'ResponseBenchmarkReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'measurementId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BenchmarkMeasurement',
+    rid: 'ri.ResponseBenchmarkReceipt',
   },
-} satisfies BenchmarkMeasurement & { internalDoNotUseMetadata: { rid: string } } as BenchmarkMeasurement;
+} satisfies ResponseBenchmarkReceipt & { internalDoNotUseMetadata: { rid: string } } as ResponseBenchmarkReceipt;

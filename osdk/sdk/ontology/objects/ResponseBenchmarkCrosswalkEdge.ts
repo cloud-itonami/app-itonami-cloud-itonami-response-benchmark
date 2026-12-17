@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BenchmarkMeasurement } from './BenchmarkMeasurement.js';
-import type { StatisticalSufficiencyThreshold } from './StatisticalSufficiencyThreshold.js';
-import type { BenchmarkSeed } from './BenchmarkSeed.js';
+import type { ResponseBenchmarkConceptNode } from './ResponseBenchmarkConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CountrySectorCell {
+export namespace ResponseBenchmarkCrosswalkEdge {
   export type PropertyKeys =
-    | 'cellId'
-    | 'countryCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'measurementId'
-    | 'p99ResponseHours'
-    | 'sampleSize'
-    | 'sectorCode'
-    | 'seedId'
-    | 'thresholdId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cell: $SingleLinkAccessor<BenchmarkMeasurement>;
-    readonly cellRef3: $SingleLinkAccessor<StatisticalSufficiencyThreshold>;
-    readonly seed: $SingleLinkAccessor<BenchmarkSeed>;
+    readonly sourceConcept: $SingleLinkAccessor<ResponseBenchmarkConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CountryCode'
+     *   display name: 'ConceptNodeId'
      */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,45 +82,33 @@ export namespace CountrySectorCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'MappingRelation'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'P99ResponseHours'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly p99ResponseHours: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleSize'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sampleSize: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sectorCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SeedId'
-     */
-    readonly seedId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ThresholdId'
-     */
-    readonly thresholdId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,35 +124,38 @@ export namespace CountrySectorCell {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CountrySectorCell, CountrySectorCell.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    ResponseBenchmarkCrosswalkEdge,
+    ResponseBenchmarkCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CountrySectorCell.Props = keyof CountrySectorCell.Props,
-  > = $Osdk.Instance<CountrySectorCell, OPTIONS, K>;
+    K extends keyof ResponseBenchmarkCrosswalkEdge.Props = keyof ResponseBenchmarkCrosswalkEdge.Props,
+  > = $Osdk.Instance<ResponseBenchmarkCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CountrySectorCell.Props = keyof CountrySectorCell.Props,
+    K extends keyof ResponseBenchmarkCrosswalkEdge.Props = keyof ResponseBenchmarkCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CountrySectorCell extends $ObjectTypeDefinition {
+export interface ResponseBenchmarkCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CountrySectorCell';
-  primaryKeyApiName: 'cellId';
+  apiName: 'ResponseBenchmarkCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CountrySectorCell.ObjectSet;
-    props: CountrySectorCell.Props;
-    linksType: CountrySectorCell.Links;
-    strictProps: CountrySectorCell.StrictProps;
-    requiredProps: 'cellId';
-    apiName: 'CountrySectorCell';
-    description: 'A granularity cell defined by a country and economic sector, used as the aggregation unit for response-time benchmarks.';
-    displayName: 'Country-Sector Cell';
+    objectSet: ResponseBenchmarkCrosswalkEdge.ObjectSet;
+    props: ResponseBenchmarkCrosswalkEdge.Props;
+    linksType: ResponseBenchmarkCrosswalkEdge.Links;
+    strictProps: ResponseBenchmarkCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'ResponseBenchmarkCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting RESPONSE-BENCHMARK concepts to external registries.';
+    displayName: 'RESPONSE-BENCHMARK Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,38 +163,42 @@ export interface CountrySectorCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cell: $ObjectMetadata.Link<BenchmarkMeasurement, false>;
-      cellRef3: $ObjectMetadata.Link<StatisticalSufficiencyThreshold, false>;
-      seed: $ObjectMetadata.Link<BenchmarkSeed, false>;
+      sourceConcept: $ObjectMetadata.Link<ResponseBenchmarkConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CountryCode'
+       *   display name: 'ConceptNodeId'
        */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,45 +220,33 @@ export interface CountrySectorCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'MappingRelation'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementId'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'P99ResponseHours'
+       *   display name: 'RepositoryAnchorId'
        */
-      p99ResponseHours: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleSize'
+       *   display name: 'TargetConceptCode'
        */
-      sampleSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorCode'
+       *   display name: 'TargetSchemeCode'
        */
-      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SeedId'
-       */
-      seedId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ThresholdId'
-       */
-      thresholdId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +260,23 @@ export interface CountrySectorCell extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CountrySectorCell';
+    rid: 'ri.ResponseBenchmarkCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CountrySectorCell = {
+export const ResponseBenchmarkCrosswalkEdge = {
   type: 'object',
-  apiName: 'CountrySectorCell',
+  apiName: 'ResponseBenchmarkCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CountrySectorCell',
+    rid: 'ri.ResponseBenchmarkCrosswalkEdge',
   },
-} satisfies CountrySectorCell & { internalDoNotUseMetadata: { rid: string } } as CountrySectorCell;
+} satisfies ResponseBenchmarkCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as ResponseBenchmarkCrosswalkEdge;
