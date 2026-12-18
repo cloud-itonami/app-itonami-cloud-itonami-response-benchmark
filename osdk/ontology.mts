@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,326 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-response-benchmark under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objBenchmarkMeasurement = defineObject({
-  apiName: "BenchmarkMeasurement",
-  displayName: "Benchmark Measurement",
-  pluralDisplayName: "Benchmark Measurements",
-  description: "A single observed response-time measurement for a screening control firing within a transfer window.",
-  primaryKeyPropertyApiName: "measurementId",
-  titlePropertyApiName: "measurementId",
+export const objResponseBenchmarkSchemeEntry = defineObject({
+  apiName: "ResponseBenchmarkSchemeEntry",
+  displayName: "RESPONSE-BENCHMARK Scheme Entry",
+  pluralDisplayName: "RESPONSE-BENCHMARK Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (RESPONSE-BENCHMARK).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    measurementId: str(),
-    observedLatencyHours: dbl(),
-    transferWindowHours: dbl(),
-    effectiveStrength: dbl(),
-    isWithinWindow: bool(),
-    capturedAt: ts(),
-    refusalId: str(),
-    controlId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCountrySectorCell = defineObject({
-  apiName: "CountrySectorCell",
-  displayName: "Country-Sector Cell",
-  pluralDisplayName: "Country-Sector Cells",
-  description: "A granularity cell defined by a country and economic sector, used as the aggregation unit for response-time benchmarks.",
-  primaryKeyPropertyApiName: "cellId",
-  titlePropertyApiName: "cellId",
+export const objResponseBenchmarkConceptNode = defineObject({
+  apiName: "ResponseBenchmarkConceptNode",
+  displayName: "RESPONSE-BENCHMARK Concept Node",
+  pluralDisplayName: "RESPONSE-BENCHMARK Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cellId: str(),
-    countryCode: str(),
-    sectorCode: str(),
-    p99ResponseHours: dbl(),
-    sampleSize: int(),
-    isPublished: bool(),
-    measurementId: str(),
-    thresholdId: str(),
-    seedId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRefusalRecord = defineObject({
-  apiName: "RefusalRecord",
-  displayName: "Refusal Record",
-  pluralDisplayName: "Refusal Records",
-  description: "A documented refusal to publish or aggregate a measurement, preserving the aggregate-only posture.",
-  primaryKeyPropertyApiName: "refusalId",
-  titlePropertyApiName: "refusalId",
+export const objResponseBenchmarkCrosswalkEdge = defineObject({
+  apiName: "ResponseBenchmarkCrosswalkEdge",
+  displayName: "RESPONSE-BENCHMARK Crosswalk Edge",
+  pluralDisplayName: "RESPONSE-BENCHMARK Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting RESPONSE-BENCHMARK concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    refusalId: str(),
-    refusalReason: str(),
-    refusedMeasurementId: str(),
-    isAggregateOnly: bool(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objStatisticalSufficiencyThreshold = defineObject({
-  apiName: "StatisticalSufficiencyThreshold",
-  displayName: "Statistical Sufficiency Threshold",
-  pluralDisplayName: "Statistical Sufficiency Thresholds",
-  description: "A computed threshold (e.g., 299 incident-free company-years) needed to support a statistical claim about exposure rates.",
-  primaryKeyPropertyApiName: "thresholdId",
-  titlePropertyApiName: "thresholdId",
+export const objResponseBenchmarkReceipt = defineObject({
+  apiName: "ResponseBenchmarkReceipt",
+  displayName: "RESPONSE-BENCHMARK Yataverse Receipt",
+  pluralDisplayName: "RESPONSE-BENCHMARK Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for RESPONSE-BENCHMARK.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    thresholdId: str(),
-    requiredCompanyYears: int(),
-    claimRatePercent: dbl(),
-    confidenceLevel: dbl(),
-    isSatisfied: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objScreeningControl = defineObject({
-  apiName: "ScreeningControl",
-  displayName: "Screening Control",
-  pluralDisplayName: "Screening Controls",
-  description: "A bank's screening control that fires during a transfer window, measured for response latency and effectiveness.",
-  primaryKeyPropertyApiName: "controlId",
-  titlePropertyApiName: "controlId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    controlId: str(),
-    controlName: str(),
-    averageLatencyHours: dbl(),
-    maxLatencyHours: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBenchmarkSeed = defineObject({
-  apiName: "BenchmarkSeed",
-  displayName: "Benchmark Seed",
-  pluralDisplayName: "Benchmark Seeds",
-  description: "Initial seed data loaded from resources/response-benchmark-seed.edn to bootstrap the benchmark library.",
-  primaryKeyPropertyApiName: "seedId",
-  titlePropertyApiName: "seedId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    seedId: str(),
-    seedVersion: str(),
-    entryCount: int(),
-    isLoaded: bool(),
-    loadedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkMeasurementBelongsToCell = defineLink({
-  apiName: "measurementBelongsToCell",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objBenchmarkMeasurement,
+    object: objResponseBenchmarkSchemeEntry,
     metadata: {
-      apiName: "measurements",
-      displayName: "measurements",
-      pluralDisplayName: "measurements",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCountrySectorCell,
+    object: objResponseBenchmarkConceptNode,
     metadata: {
-      apiName: "cell",
-      displayName: "cell",
-      pluralDisplayName: "cell",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "measurementId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkRefusalRefersToMeasurement = defineLink({
-  apiName: "refusalRefersToMeasurement",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objRefusalRecord,
+    object: objResponseBenchmarkConceptNode,
     metadata: {
-      apiName: "refusals",
-      displayName: "refusals",
-      pluralDisplayName: "refusals",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBenchmarkMeasurement,
+    object: objResponseBenchmarkCrosswalkEdge,
     metadata: {
-      apiName: "measurement",
-      displayName: "measurement",
-      pluralDisplayName: "measurement",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "refusalId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkThresholdAppliesToCell = defineLink({
-  apiName: "thresholdAppliesToCell",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objStatisticalSufficiencyThreshold,
+    object: objResponseBenchmarkSchemeEntry,
     metadata: {
-      apiName: "thresholds",
-      displayName: "thresholds",
-      pluralDisplayName: "thresholds",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCountrySectorCell,
+    object: objResponseBenchmarkReceipt,
     metadata: {
-      apiName: "cellRef3",
-      displayName: "cellRef3",
-      pluralDisplayName: "cellRef3",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "thresholdId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkControlProducedMeasurement = defineLink({
-  apiName: "controlProducedMeasurement",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "responseBenchmarkToRepositoryAnchor",
   one: {
-    object: objScreeningControl,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "measurements",
-      displayName: "measurements",
-      pluralDisplayName: "measurements",
+      apiName: "responseBenchmarkGovernedRecords",
+      displayName: "responseBenchmarkGovernedRecords",
+      pluralDisplayName: "responseBenchmarkGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBenchmarkMeasurement,
+    object: objResponseBenchmarkSchemeEntry,
     metadata: {
-      apiName: "control",
-      displayName: "control",
-      pluralDisplayName: "control",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "controlId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSeedPopulatesCell = defineLink({
-  apiName: "seedPopulatesCell",
+export const linkToCanonicalParent = defineLink({
+  apiName: "responseBenchmarkToCanonicalParent",
   one: {
-    object: objBenchmarkSeed,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "cells",
-      displayName: "cells",
-      pluralDisplayName: "cells",
+      apiName: "responseBenchmarkSchemeItems",
+      displayName: "responseBenchmarkSchemeItems",
+      pluralDisplayName: "responseBenchmarkSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCountrySectorCell,
+    object: objResponseBenchmarkSchemeEntry,
     metadata: {
-      apiName: "seed",
-      displayName: "seed",
-      pluralDisplayName: "seed",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "seedId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionPublishAggregateResponseTime = defineCreateObjectAction({
-  objectType: objCountrySectorCell,
-  apiName: "publish-aggregate-response-time",
-  displayName: "Publish Aggregate Response Time",
-  description: "Marks a country-sector cell as published, making its aggregate p99 response time available for comparison.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objResponseBenchmarkSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm RESPONSE-BENCHMARK scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    cellId: reqStr(),
-    countryCode: reqStr(),
-    sectorCode: reqStr(),
-    p99ResponseHours: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,17 +363,17 @@ export const actionPublishAggregateResponseTime = defineCreateObjectAction({
   },
 });
 
-export const actionRecordRefusal = defineCreateObjectAction({
-  objectType: objRefusalRecord,
-  apiName: "record-refusal",
-  displayName: "Record Refusal",
-  description: "Documents a refusal to publish or disaggregate a measurement, preserving the aggregate-only posture.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objResponseBenchmarkConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a RESPONSE-BENCHMARK concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    refusalId: reqStr(),
-    refusalReason: reqStr(),
-    refusedMeasurementId: reqStr(),
-    isAggregateOnly: reqBool(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,55 +382,17 @@ export const actionRecordRefusal = defineCreateObjectAction({
   },
 });
 
-export const actionEvaluateSufficiencyThreshold = defineCreateObjectAction({
-  objectType: objStatisticalSufficiencyThreshold,
-  apiName: "evaluate-sufficiency-threshold",
-  displayName: "Evaluate Sufficiency Threshold",
-  description: "Recomputes whether current data satisfies the statistical sufficiency threshold for a given claim rate.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objResponseBenchmarkCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from RESPONSE-BENCHMARK.",
   status: "active",
   parameterConfiguration: {
-    thresholdId: reqStr(),
-    requiredCompanyYears: reqInt(),
-    claimRatePercent: reqDbl(),
-    confidenceLevel: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterScreeningControl = defineCreateObjectAction({
-  objectType: objScreeningControl,
-  apiName: "register-screening-control",
-  displayName: "Register Screening Control",
-  description: "Registers a new screening control for tracking response latency and effectiveness.",
-  status: "active",
-  parameterConfiguration: {
-    controlId: reqStr(),
-    controlName: reqStr(),
-    averageLatencyHours: reqDbl(),
-    maxLatencyHours: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionLoadBenchmarkSeed = defineCreateObjectAction({
-  objectType: objBenchmarkSeed,
-  apiName: "load-benchmark-seed",
-  displayName: "Load Benchmark Seed",
-  description: "Loads seed data from resources/response-benchmark-seed.edn into the ontology.",
-  status: "active",
-  parameterConfiguration: {
-    seedId: reqStr(),
-    seedVersion: reqStr(),
-    entryCount: reqInt(),
-    isLoaded: reqBool(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

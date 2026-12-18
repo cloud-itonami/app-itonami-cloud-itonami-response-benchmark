@@ -1,5 +1,3 @@
-export { evaluateSufficiencyThreshold } from './actions/evaluateSufficiencyThreshold.js';
-export { loadBenchmarkSeed } from './actions/loadBenchmarkSeed.js';
-export { publishAggregateResponseTime } from './actions/publishAggregateResponseTime.js';
-export { recordRefusal } from './actions/recordRefusal.js';
-export { registerScreeningControl } from './actions/registerScreeningControl.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

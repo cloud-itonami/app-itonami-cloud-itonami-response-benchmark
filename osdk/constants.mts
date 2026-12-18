@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-response-
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-response-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.responsebenchmark" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiResponseBenchm" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Transfer Response Benchmark" as const;
-export const ONTOLOGY_SUMMARY = "Aggregate response-time benchmark for corporate transfer fraud at country × sector granularity, tracking screening latency, refusal patterns, and statistical sufficiency thresholds." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "RESPONSE-BENCHMARK Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "RESPONSE-BENCHMARK: cloud-itonami/cloud-itonami-response-benchmark" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "responseBenchmarkToRepositoryAnchor",
+    "fromObject": "ResponseBenchmarkSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "responseBenchmarkToCanonicalParent",
+    "fromObject": "ResponseBenchmarkSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/response-benchmark-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "BenchmarkMeasurement": "measurementId",
-  "CountrySectorCell": "cellId",
-  "RefusalRecord": "refusalId",
-  "StatisticalSufficiencyThreshold": "thresholdId",
-  "ScreeningControl": "controlId",
-  "BenchmarkSeed": "seedId"
+  "ResponseBenchmarkSchemeEntry": "schemeEntryId",
+  "ResponseBenchmarkConceptNode": "conceptNodeId",
+  "ResponseBenchmarkCrosswalkEdge": "crosswalkEdgeId",
+  "ResponseBenchmarkReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "publish-aggregate-response-time": {
-    "objectType": "CountrySectorCell",
-    "primaryKey": "cellId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "ResponseBenchmarkSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-refusal": {
-    "objectType": "RefusalRecord",
-    "primaryKey": "refusalId"
+  "register-concept-node": {
+    "objectType": "ResponseBenchmarkConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "evaluate-sufficiency-threshold": {
-    "objectType": "StatisticalSufficiencyThreshold",
-    "primaryKey": "thresholdId"
-  },
-  "register-screening-control": {
-    "objectType": "ScreeningControl",
-    "primaryKey": "controlId"
-  },
-  "load-benchmark-seed": {
-    "objectType": "BenchmarkSeed",
-    "primaryKey": "seedId"
+  "record-crosswalk-edge": {
+    "objectType": "ResponseBenchmarkCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
